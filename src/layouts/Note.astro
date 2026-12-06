@@ -1,0 +1,48 @@
+---
+import type { Backlink } from '../lib/backlinks';
+
+interface Props {
+	title: string;
+	/** Most notes open with their own `# Title`; only add one when they don't. */
+	hasOwnHeading?: boolean;
+	backlinks: Backlink[];
+}
+
+const { title, hasOwnHeading = false, backlinks } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<header>
+			<a href="/">Garden</a>
+		</header>
+		<main>
+			<article>
+				{!hasOwnHeading && <h1>{title}</h1>}
+				<slot />
+			</article>
+			{
+				backlinks.length > 0 && (
+					<aside aria-labelledby="backlinks-heading">
+						<h2 id="backlinks-heading">Linked from</h2>
+						<ul>
+							{backlinks.map(({ source, context }) => (
+								<li>
+									<a href={`/${source.slug}/`}>{source.title}</a>
+									<p>{context}</p>
+								</li>
+							))}
+						</ul>
+					</aside>
+				)
+			}
+		</main>
+	</body>
+</html>

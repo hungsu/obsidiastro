@@ -1,0 +1,26 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Note from '../layouts/Note.astro';
+import { backlinksTo, entrySlug, noteFor } from '../lib/garden';
+
+const entry = entrySlug ? await getEntry('garden', entrySlug) : undefined;
+const rendered = entry ? await render(entry) : undefined;
+
+const notes = (await getCollection('garden'))
+	.map((note) => noteFor(note.id)!)
+	.sort((a, b) => a.path.localeCompare(b.path));
+---
+
+<Note
+	title={entry ? noteFor(entry.id)!.title : 'Garden'}
+	hasOwnHeading={rendered?.headings[0]?.depth === 1}
+	backlinks={entrySlug ? backlinksTo(entrySlug) : []}
+>
+	{rendered && <rendered.Content />}
+	<section aria-labelledby="all-notes-heading">
+		<h2 id="all-notes-heading">All notes</h2>
+		<ul>
+			{notes.map((note) => <li><a href={`/${note.slug}/`}>{note.path}</a></li>)}
+		</ul>
+	</section>
+</Note>

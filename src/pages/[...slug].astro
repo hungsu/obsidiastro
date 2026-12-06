@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import Note from '../layouts/Note.astro';
+import { backlinksTo, noteFor } from '../lib/garden';
+
+export async function getStaticPaths() {
+	const notes = await getCollection('garden');
+	return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+const title = noteFor(note.id)?.title ?? note.id;
+---
+
+<Note title={title} hasOwnHeading={headings[0]?.depth === 1} backlinks={backlinksTo(note.id)}>
+	<Content />
+</Note>
