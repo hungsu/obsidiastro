@@ -1,0 +1,30 @@
+/*
+ * Design tokens. During `astro dev`, the style controller at /__style/ changes these live
+ * on every open page, and its Save button rewrites this file.
+ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
+
+:root {
+	--font-body: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+	--font-size: 13px;
+	--line-height: 1.6;
+	--letter-spacing: 0em;
+	--h1-font: "DM Serif Display", serif;
+	--h1-size: 2.2em;
+	--h1-weight: 800;
+	--h1-line-height: 1.1;
+	--h1-letter-spacing: -0.005em;
+	--h1-case: none;
+	--h1-color: #1f1f1f;
+	--font-heading: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+	--heading-scale: 1.25;
+	--heading-weight: 700;
+	--heading-line-height: 1.2;
+	--measure: 66ch;
+	--page-padding: 1.25rem;
+	--paragraph-spacing: 1em;
+	--color-text: #1f1f1f;
+	--color-bg: #fdfcf9;
+	--color-accent: #b3432b;
+	--color-muted: #6b6b6b;
+}

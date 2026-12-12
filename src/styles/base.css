@@ -1,0 +1,125 @@
+/* Page styles. Every value worth tuning comes from tokens.css. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--font-size);
+	line-height: var(--line-height);
+	letter-spacing: var(--letter-spacing);
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	padding: var(--page-padding);
+}
+
+header,
+main {
+	max-width: var(--measure);
+	margin-inline: auto;
+}
+
+header {
+	padding-block: 0.5em 1.5em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-heading);
+	font-weight: var(--heading-weight);
+	line-height: var(--heading-line-height);
+	letter-spacing: normal;
+	margin: 1.6em 0 0.5em;
+	text-wrap: balance;
+}
+
+/* The page title gets its own treatment, independent of the other headings. */
+h1 {
+	font-family: var(--h1-font);
+	font-size: var(--h1-size);
+	font-weight: var(--h1-weight);
+	line-height: var(--h1-line-height);
+	letter-spacing: var(--h1-letter-spacing);
+	text-transform: var(--h1-case);
+	color: var(--h1-color);
+	margin-top: 0.5em;
+}
+
+h2 {
+	font-size: calc(1em * var(--heading-scale) * var(--heading-scale));
+}
+
+h3 {
+	font-size: calc(1em * var(--heading-scale));
+}
+
+h4 {
+	font-size: 1em;
+}
+
+p,
+ul,
+ol,
+blockquote,
+pre,
+figure,
+table {
+	margin: 0 0 var(--paragraph-spacing);
+}
+
+li + li {
+	margin-top: calc(var(--paragraph-spacing) / 4);
+}
+
+a {
+	color: var(--color-accent);
+	text-underline-offset: 0.15em;
+}
+
+blockquote {
+	margin-inline: 0;
+	padding-left: 1em;
+	border-left: 3px solid var(--color-accent);
+	color: var(--color-muted);
+}
+
+code,
+pre {
+	font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+	font-size: 0.9em;
+}
+
+pre {
+	overflow-x: auto;
+	padding: 1em;
+	background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg));
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
+	margin-block: 2em;
+}
+
+aside {
+	margin-top: 3em;
+	padding-top: 1em;
+	border-top: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
+	color: var(--color-muted);
+	font-size: 0.9em;
+}
