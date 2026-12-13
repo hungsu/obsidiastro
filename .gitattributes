@@ -1,0 +1,5 @@
+# Text files use LF everywhere: in the repository and in every checkout, on Windows too.
+# The vault is edited on Windows, macOS and Android, and Obsidian writes LF on all of them;
+# this keeps Git from checking notes out as CRLF on Windows (overriding core.autocrlf), so
+# every device and sync tool sees the same bytes. Binary files are detected and left alone.
+* text=auto eol=lf
