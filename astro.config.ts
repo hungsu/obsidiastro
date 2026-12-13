@@ -1,5 +1,6 @@
 import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
+import { liveStyle } from './src/dev/live-style/integration';
 import { noteIndex } from './src/lib/garden';
 import { remarkWikilinks } from './src/lib/remark-wikilinks';
 
@@ -26,6 +27,7 @@ export default defineConfig({
 		}),
 	},
 	integrations: [
+		liveStyle(),
 		{
 			name: 'unresolved-wikilinks',
 			hooks: {

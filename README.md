@@ -15,4 +15,16 @@ npm test        # link parsing, resolution and backlinks
 
 Content in `garden/` and `public/img/user/` is copied from the Digital Garden repo's compiled output, so links use its `[[Path/Note\|Alias]]` form. Fresh notes can use plain `[[Note]]`.
 
-Not yet handled: transclusions (`![[Note]]`), callouts, image embeds written as `![[image.png]]`, and styling.
+Not yet handled: transclusions (`![[Note]]`), callouts, image embeds written as `![[image.png]]`.
+
+## Tuning styles live
+
+All tunable styles are CSS custom properties in `src/styles/tokens.css`, used by `src/styles/base.css`. During `astro dev`, the controller at `/__style/` changes them on every open page as you move its sliders, over the dev server's own HMR WebSocket. Nothing of this is in production builds.
+
+1. Start the dev server on your network with `npm run dev -- --host`. The `--` matters: without it npm keeps `--host` for itself and the server only listens on localhost. Astro then prints a `Network:` URL; open it on your phone. If the phone can't connect, allow Node through Windows Firewall on private networks, and check that no VPN is blocking local traffic.
+2. Open `http://localhost:4321/__style/` on your desktop.
+3. Tune, then **Save to tokens.css** to keep it, or **Reset** to go back to the file.
+
+The page title (`h1`) has its own group of controls (font, size, weight, line height, letter spacing, case, colour), separate from `h2`–`h4`. Its font menu includes display faces. Each Google font is requested with only the weights and italics it has, because asking for one it lacks fails the whole font request.
+
+To add a control, add a token to `src/dev/live-style/tokens.ts` and a value for it in `tokens.css`, then use it in `base.css`.
