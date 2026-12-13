@@ -135,6 +135,9 @@ export const TOKENS: Token[] = [
 	{ group: 'Colour', name: '--color-bg', label: 'Background', kind: 'color' },
 	{ group: 'Colour', name: '--color-accent', label: 'Accent', kind: 'color' },
 	{ group: 'Colour', name: '--color-muted', label: 'Muted', kind: 'color' },
+	{ group: 'Callouts', name: '--callout-tint', label: 'Background tint', kind: 'range', min: 0, max: 30, step: 1, unit: '%' },
+	{ group: 'Callouts', name: '--callout-border', label: 'Left border', kind: 'range', min: 0, max: 8, step: 0.5, unit: 'px' },
+	{ group: 'Callouts', name: '--callout-radius', label: 'Corner radius', kind: 'range', min: 0, max: 1.5, step: 0.05, unit: 'rem' },
 ];
 
 const tokensByName = new Map<string, Token>(TOKENS.map((token) => [token.name, token]));
@@ -159,9 +162,13 @@ export function cleanValue(name: string, value: unknown): string | undefined {
 			return token.options.find((option) => option.value === value.trim())?.value;
 		case 'range': {
 			const match = value.trim().match(/^(-?\d*\.?\d+)([a-z%]*)$/i);
-			if (!match || match[2] !== token.unit) return undefined;
+			if (!match) return undefined;
 			const n = Number(match[1]);
-			return n >= token.min && n <= token.max ? `${n}${token.unit}` : undefined;
+			// CSS lets a zero length drop its unit, so `0` is kept as written, e.g. in hand-edited tokens.css.
+			const bareZero = n === 0 && match[2] === '' && token.unit !== '';
+			if (match[2] !== token.unit && !bareZero) return undefined;
+			if (n < token.min || n > token.max) return undefined;
+			return bareZero ? '0' : `${n}${token.unit}`;
 		}
 	}
 }

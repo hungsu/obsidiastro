@@ -2,6 +2,7 @@ import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
 import { liveStyle } from './src/dev/live-style/integration';
 import { noteIndex } from './src/lib/garden';
+import { remarkCallouts } from './src/lib/remark-callouts';
 import { remarkWikilinks } from './src/lib/remark-wikilinks';
 
 /** Link targets that aren't published, and which notes point at them. Reported after each build. */
@@ -23,6 +24,7 @@ export default defineConfig({
 						},
 					},
 				],
+				remarkCallouts,
 			],
 		}),
 	},

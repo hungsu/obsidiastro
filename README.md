@@ -6,6 +6,7 @@ Spike: an Obsidian vault as the content of an Astro site, with wikilinks and bac
 - A note's URL is its `permalink` frontmatter if set, otherwise its vault path, slugified (`src/lib/vault.ts`).
 - `[[wikilinks]]` resolve like Obsidian: by full path or by unique note name (`src/lib/wikilinks.ts`). Links to notes that aren't in the vault render as plain text and are listed after `astro build`.
 - Backlinks carry the line they appear in as context (`src/lib/backlinks.ts`).
+- Callouts (`> [!tip] Title`) render like Obsidian's, including folding (`[!faq]-`), aliases (`caution` looks like `warning`) and nesting (`src/lib/remark-callouts.ts`).
 
 ```sh
 npm run dev     # local server
@@ -15,7 +16,9 @@ npm test        # link parsing, resolution and backlinks
 
 Content in `garden/` and `public/img/user/` is copied from the Digital Garden repo's compiled output, so links use its `[[Path/Note\|Alias]]` form. Fresh notes can use plain `[[Note]]`.
 
-Not yet handled: transclusions (`![[Note]]`), callouts, image embeds written as `![[image.png]]`.
+Not yet handled: transclusions (`![[Note]]`), image embeds written as `![[image.png]]`, callout icons.
+
+After changing the Markdown pipeline (a remark plugin or its options in `astro.config.ts`), restart the dev server: notes already rendered are cached and keep their old HTML until a fresh start.
 
 ## Tuning styles live
 
