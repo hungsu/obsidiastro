@@ -116,6 +116,68 @@ hr {
 	margin-block: 2em;
 }
 
+/*
+ * Obsidian callouts (src/lib/remark-callouts.ts). Each type sets --callout-color; aliases such
+ * as `caution` arrive already mapped to the type they look like (`warning`).
+ */
+.callout {
+	--callout-color: #086ddd;
+	margin: 0 0 var(--paragraph-spacing);
+	padding: 0.75em 1em;
+	border-left: var(--callout-border) solid var(--callout-color);
+	border-radius: var(--callout-radius);
+	background: color-mix(in srgb, var(--callout-color) var(--callout-tint), var(--color-bg));
+}
+
+.callout-title {
+	font-weight: 600;
+	color: color-mix(in srgb, var(--callout-color) 75%, var(--color-text));
+}
+
+.callout-title a {
+	color: inherit;
+}
+
+.callout-content {
+	margin-top: 0.4em;
+}
+
+.callout-content > :last-child {
+	margin-bottom: 0;
+}
+
+details.callout > summary {
+	cursor: pointer;
+}
+
+.callout[data-callout='abstract'],
+.callout[data-callout='tip'] {
+	--callout-color: #0a9c99;
+}
+
+.callout[data-callout='success'] {
+	--callout-color: #2e9e52;
+}
+
+.callout[data-callout='question'],
+.callout[data-callout='warning'] {
+	--callout-color: #d96c00;
+}
+
+.callout[data-callout='failure'],
+.callout[data-callout='danger'],
+.callout[data-callout='bug'] {
+	--callout-color: #e0353c;
+}
+
+.callout[data-callout='example'] {
+	--callout-color: #7b56e0;
+}
+
+.callout[data-callout='quote'] {
+	--callout-color: #8a8a8a;
+}
+
 aside {
 	margin-top: 3em;
 	padding-top: 1em;

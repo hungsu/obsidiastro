@@ -27,4 +27,7 @@
 	--color-bg: #fdfcf9;
 	--color-accent: #b3432b;
 	--color-muted: #6b6b6b;
+	--callout-tint: 8%;
+	--callout-border: 3px;
+	--callout-radius: 0;
 }

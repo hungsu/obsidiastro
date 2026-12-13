@@ -34,6 +34,14 @@ describe('cleanValues', () => {
 		).toEqual({});
 	});
 
+	it('accepts a zero length without its unit, as CSS does, but no other bare number', () => {
+		expect(cleanValues({ '--callout-radius': '0', '--page-padding': '0rem' })).toEqual({
+			'--callout-radius': '0',
+			'--page-padding': '0rem',
+		});
+		expect(cleanValues({ '--callout-radius': '1', '--font-size': '16' })).toEqual({});
+	});
+
 	it('accepts only the listed choices', () => {
 		expect(cleanValues({ '--h1-case': 'uppercase' })).toEqual({ '--h1-case': 'uppercase' });
 		expect(cleanValues({ '--h1-case': 'inherit' })).toEqual({});
