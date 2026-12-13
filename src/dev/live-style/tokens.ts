@@ -1,0 +1,218 @@
+/**
+ * The design tokens the live style controller can change, and the checks every value passes
+ * before it reaches a page or `src/styles/tokens.css`. Shared by the dev server, the controller
+ * and the pages, so a token added here shows up everywhere.
+ */
+
+export type TokenName = `--${string}`;
+
+interface TokenBase {
+	name: TokenName;
+	label: string;
+	group: string;
+}
+
+export interface RangeToken extends TokenBase {
+	kind: 'range';
+	min: number;
+	max: number;
+	step: number;
+	unit: string;
+}
+
+export interface ColorToken extends TokenBase {
+	kind: 'color';
+}
+
+export interface FontToken extends TokenBase {
+	kind: 'font';
+}
+
+/** A fixed list of values, such as text case. */
+export interface ChoiceToken extends TokenBase {
+	kind: 'choice';
+	options: { label: string; value: string }[];
+}
+
+export type Token = RangeToken | ColorToken | FontToken | ChoiceToken;
+
+export type FontCategory = 'On device' | 'Text' | 'Display';
+
+export interface FontOption {
+	label: string;
+	stack: string;
+	category: FontCategory;
+	/** Google Fonts family name, when the font has to be loaded from there. */
+	google?: string;
+	/**
+	 * Google Fonts axes to request, as in `family=Name:<axes>`. Asking for a weight or italic a
+	 * family doesn't have fails the whole request, so display fonts list exactly what they have.
+	 */
+	axes?: string;
+}
+
+const TEXT_AXES = 'ital,wght@0,400;0,700;1,400';
+
+const google = (category: FontCategory, family: string, fallback: string, axes?: string): FontOption => ({
+	label: family,
+	stack: `"${family}", ${fallback}`,
+	category,
+	google: family,
+	axes: axes ?? (category === 'Text' ? TEXT_AXES : undefined),
+});
+const text = (family: string, fallback: string) => google('Text', family, fallback);
+const display = (family: string, fallback: string, axes?: string) => google('Display', family, fallback, axes);
+
+export const FONTS: FontOption[] = [
+	{ category: 'On device', label: 'System sans', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
+	{ category: 'On device', label: 'System serif', stack: 'ui-serif, Georgia, Cambria, "Times New Roman", serif' },
+	{ category: 'On device', label: 'Old style serif', stack: '"Iowan Old Style", "Palatino Linotype", Palatino, serif' },
+	{ category: 'On device', label: 'Monospace', stack: 'ui-monospace, "Cascadia Code", Consolas, Menlo, monospace' },
+	text('Atkinson Hyperlegible', 'sans-serif'),
+	text('Crimson Pro', 'serif'),
+	text('DM Sans', 'sans-serif'),
+	text('EB Garamond', 'serif'),
+	text('IBM Plex Sans', 'sans-serif'),
+	text('IBM Plex Serif', 'serif'),
+	text('Inter', 'sans-serif'),
+	text('Literata', 'serif'),
+	text('Lora', 'serif'),
+	text('Merriweather', 'serif'),
+	text('Newsreader', 'serif'),
+	text('Source Serif 4', 'serif'),
+	text('Work Sans', 'sans-serif'),
+	display('Abril Fatface', 'serif'),
+	display('Anton', 'sans-serif'),
+	display('Archivo Black', 'sans-serif'),
+	display('Bebas Neue', 'sans-serif'),
+	display('Big Shoulders Display', 'sans-serif', 'wght@100..900'),
+	display('Bodoni Moda', 'serif', 'ital,wght@0,400..900;1,400..900'),
+	display('Bricolage Grotesque', 'sans-serif', 'wght@200..800'),
+	display('Cormorant Garamond', 'serif', 'ital,wght@0,300..700;1,300..700'),
+	display('DM Serif Display', 'serif', 'ital@0;1'),
+	display('Fraunces', 'serif', 'ital,wght@0,100..900;1,100..900'),
+	display('Instrument Serif', 'serif', 'ital@0;1'),
+	display('Libre Caslon Display', 'serif'),
+	display('Oswald', 'sans-serif', 'wght@200..700'),
+	display('Playfair Display', 'serif', 'ital,wght@0,400..900;1,400..900'),
+	display('Space Grotesk', 'sans-serif', 'wght@300..700'),
+	display('Syne', 'sans-serif', 'wght@400..800'),
+	display('Unbounded', 'sans-serif', 'wght@200..900'),
+	display('Young Serif', 'serif'),
+];
+
+export const TOKENS: Token[] = [
+	{ group: 'Type', name: '--font-body', label: 'Body font', kind: 'font' },
+	{ group: 'Type', name: '--font-size', label: 'Body size', kind: 'range', min: 13, max: 26, step: 0.5, unit: 'px' },
+	{ group: 'Type', name: '--line-height', label: 'Line height', kind: 'range', min: 1, max: 2.2, step: 0.05, unit: '' },
+	{ group: 'Type', name: '--letter-spacing', label: 'Letter spacing', kind: 'range', min: -0.05, max: 0.1, step: 0.005, unit: 'em' },
+	{ group: 'Heading 1', name: '--h1-font', label: 'Font', kind: 'font' },
+	{ group: 'Heading 1', name: '--h1-size', label: 'Size', kind: 'range', min: 1, max: 6, step: 0.05, unit: 'em' },
+	{ group: 'Heading 1', name: '--h1-weight', label: 'Weight', kind: 'range', min: 100, max: 900, step: 50, unit: '' },
+	{ group: 'Heading 1', name: '--h1-line-height', label: 'Line height', kind: 'range', min: 0.8, max: 1.6, step: 0.05, unit: '' },
+	{ group: 'Heading 1', name: '--h1-letter-spacing', label: 'Letter spacing', kind: 'range', min: -0.1, max: 0.2, step: 0.005, unit: 'em' },
+	{
+		group: 'Heading 1',
+		name: '--h1-case',
+		label: 'Case',
+		kind: 'choice',
+		options: [
+			{ label: 'As written', value: 'none' },
+			{ label: 'UPPERCASE', value: 'uppercase' },
+			{ label: 'lowercase', value: 'lowercase' },
+			{ label: 'Capitalise Each Word', value: 'capitalize' },
+		],
+	},
+	{ group: 'Heading 1', name: '--h1-color', label: 'Colour', kind: 'color' },
+	{ group: 'Headings 2–4', name: '--font-heading', label: 'Font', kind: 'font' },
+	{ group: 'Headings 2–4', name: '--heading-scale', label: 'Scale ratio', kind: 'range', min: 1, max: 1.6, step: 0.01, unit: '' },
+	{ group: 'Headings 2–4', name: '--heading-weight', label: 'Weight', kind: 'range', min: 100, max: 900, step: 100, unit: '' },
+	{ group: 'Headings 2–4', name: '--heading-line-height', label: 'Line height', kind: 'range', min: 0.9, max: 1.6, step: 0.05, unit: '' },
+	{ group: 'Layout', name: '--measure', label: 'Line length', kind: 'range', min: 30, max: 100, step: 1, unit: 'ch' },
+	{ group: 'Layout', name: '--page-padding', label: 'Page padding', kind: 'range', min: 0, max: 4, step: 0.125, unit: 'rem' },
+	{ group: 'Layout', name: '--paragraph-spacing', label: 'Paragraph spacing', kind: 'range', min: 0, max: 2.5, step: 0.05, unit: 'em' },
+	{ group: 'Colour', name: '--color-text', label: 'Text', kind: 'color' },
+	{ group: 'Colour', name: '--color-bg', label: 'Background', kind: 'color' },
+	{ group: 'Colour', name: '--color-accent', label: 'Accent', kind: 'color' },
+	{ group: 'Colour', name: '--color-muted', label: 'Muted', kind: 'color' },
+];
+
+const tokensByName = new Map<string, Token>(TOKENS.map((token) => [token.name, token]));
+
+export const tokenFor = (name: string): Token | undefined => tokensByName.get(name);
+
+const squash = (value: string) => value.trim().replace(/\s+/g, ' ');
+
+export const fontFor = (stack: string): FontOption | undefined =>
+	FONTS.find((font) => font.stack === squash(stack));
+
+/** The value as it should be stored, or undefined if it isn't one the token accepts. */
+export function cleanValue(name: string, value: unknown): string | undefined {
+	const token = tokenFor(name);
+	if (!token || typeof value !== 'string') return undefined;
+	switch (token.kind) {
+		case 'color':
+			return /^#[0-9a-f]{6}$/i.test(value.trim()) ? value.trim().toLowerCase() : undefined;
+		case 'font':
+			return fontFor(value)?.stack;
+		case 'choice':
+			return token.options.find((option) => option.value === value.trim())?.value;
+		case 'range': {
+			const match = value.trim().match(/^(-?\d*\.?\d+)([a-z%]*)$/i);
+			if (!match || match[2] !== token.unit) return undefined;
+			const n = Number(match[1]);
+			return n >= token.min && n <= token.max ? `${n}${token.unit}` : undefined;
+		}
+	}
+}
+
+/** Keeps only known tokens with acceptable values. Anything on the network can send these. */
+export function cleanValues(input: unknown): Record<string, string> {
+	const clean: Record<string, string> = {};
+	if (!input || typeof input !== 'object') return clean;
+	for (const [name, value] of Object.entries(input)) {
+		const cleaned = cleanValue(name, value);
+		if (cleaned !== undefined) clean[name] = cleaned;
+	}
+	return clean;
+}
+
+export function googleFontsUrl(fonts: FontOption[]): string | undefined {
+	const params = [...new Set(fonts.filter((font) => font.google))]
+		.sort((a, b) => a.google!.localeCompare(b.google!))
+		.map((font) => `family=${font.google!.replaceAll(' ', '+')}${font.axes ? `:${font.axes}` : ''}`);
+	return params.length > 0 ? `https://fonts.googleapis.com/css2?${params.join('&')}&display=swap` : undefined;
+}
+
+/** Custom properties declared in a stylesheet, in order. */
+export function parseTokensCss(css: string): Record<string, string> {
+	const values: Record<string, string> = {};
+	for (const [, name, value] of css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+		values[name!] = squash(value!);
+	}
+	return values;
+}
+
+export function renderTokensCss(values: Record<string, string>): string {
+	const names = [...TOKENS.map((token) => token.name).filter((name) => name in values)];
+	for (const name of Object.keys(values)) if (!names.includes(name as TokenName)) names.push(name as TokenName);
+
+	const fonts = names.flatMap((name) => {
+		const font = tokenFor(name)?.kind === 'font' ? fontFor(values[name]!) : undefined;
+		return font ? [font] : [];
+	});
+	const fontsUrl = googleFontsUrl(fonts);
+
+	return [
+		'/*',
+		' * Design tokens. During `astro dev`, the style controller at /__style/ changes these live',
+		' * on every open page, and its Save button rewrites this file.',
+		' */',
+		...(fontsUrl ? [`@import url("${fontsUrl}");`] : []),
+		'',
+		':root {',
+		...names.map((name) => `\t${name}: ${values[name]};`),
+		'}',
+		'',
+	].join('\n');
+}
