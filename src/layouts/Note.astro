@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import NotesSidebar from '../components/NotesSidebar.astro';
 import type { Backlink } from '../lib/backlinks';
+import { entrySlug } from '../lib/garden';
 
 interface Props {
 	title: string;
@@ -27,7 +28,8 @@ const { title, hasOwnHeading = false, backlinks, currentSlug } = Astro.props;
 	<body>
 		<NotesSidebar currentSlug={currentSlug} />
 		<header>
-			<a href="/">Garden</a>
+			{/* The home note's own title is the site name. */}
+			{currentSlug !== entrySlug && <a href="/">Hung-Su's Clues</a>}
 		</header>
 		<main>
 			<article>

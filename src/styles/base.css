@@ -27,16 +27,28 @@ main {
 	margin-inline: auto;
 }
 
+/*
+ * The site name, level with the menu icon in the top left corner (NotesSidebar.astro). The spacer is
+ * as tall as the icon and the text adds no height of its own, so the text's baseline sits on the
+ * icon's bottom edge at any font or size.
+ */
 header {
-	padding-block: 0.5em 1.5em;
+	padding-bottom: 2em;
+	line-height: 0;
+	text-align: center;
+	white-space: nowrap;
 }
 
-/* Sit beside the sidebar button, on a line as tall as its icon so the two are level. */
-@media (max-width: 700px) {
-	header {
-		padding: 0 0 2em 3rem;
-		line-height: 14px;
-	}
+header::before {
+	content: '';
+	display: inline-block;
+	height: 14px;
+}
+
+header a {
+	/* A taller tap target; vertical padding on inline text doesn't affect layout. */
+	padding-block: var(--page-padding);
+	text-decoration: none;
 }
 
 h1,
