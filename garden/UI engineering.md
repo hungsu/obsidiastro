@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/ui-engineering/","title":"UI engineering","updated":"2025-07-31T20:14:17.800-07:00"}
+{"permalink":"/ui-engineering/","title":"UI engineering","updated":"2025-07-31T20:14:17.800-07:00"}
 ---
 
 # UI engineering

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/final-fantasy-7-remake/","tags":["videogame"]}
+{"permalink":"/videogames/final-fantasy-7-remake/","tags":["videogame"]}
 ---
 
 ![](https://static.wikia.nocookie.net/finalfantasy/images/d/d3/Final_Fantasy_VII_Remake_logo.png/revision/latest?cb=20220306211248)

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/advice/tools-to-succeed-at-remote-work-with-adhd/","tags":["advice"],"updated":"2023-11-02T00:31:23.192-07:00"}
+{"permalink":"/advice/tools-to-succeed-at-remote-work-with-adhd/","tags":["advice"],"updated":"2023-11-02T00:31:23.192-07:00"}
 ---
 
 # Tools to succeed at remote work with ADHD  

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/baldur-s-gate-3/","updated":"2025-08-20T22:25:42.674-07:00"}
+{"permalink":"/videogames/baldur-s-gate-3/","updated":"2025-08-20T22:25:42.674-07:00"}
 ---
 
 # Baldur's Gate 3

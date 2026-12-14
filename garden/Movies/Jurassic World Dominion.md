@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/movies/jurassic-world-dominion/","title":"Jurassic World: Dominion","updated":"2025-08-05T20:46:54.315-07:00"}
+{"permalink":"/movies/jurassic-world-dominion/","title":"Jurassic World: Dominion","updated":"2025-08-05T20:46:54.315-07:00"}
 ---
 
 

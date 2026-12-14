@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/adhd-procrastination/"}
+{"permalink":"/concepts/adhd-procrastination/"}
 ---
 
 # ADHD procrastination

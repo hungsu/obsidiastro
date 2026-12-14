@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/gaming-p-cs-should-have-at-least-4-cpu-cores/","tags":["claim","published"],"updated":"2025-05-30T21:57:44.295-07:00"}
+{"permalink":"/claims/gaming-p-cs-should-have-at-least-4-cpu-cores/","tags":["claim"],"updated":"2025-05-30T21:57:44.295-07:00"}
 ---
 
 # Gaming PCs should have at least 4 CPU cores

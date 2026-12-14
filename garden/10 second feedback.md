@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/10-second-feedback/","title":"10 second feedback","updated":"2025-05-10T12:22:14.897-07:00"}
+{"permalink":"/10-second-feedback/","title":"10 second feedback","updated":"2025-05-10T12:22:14.897-07:00"}
 ---
 
 

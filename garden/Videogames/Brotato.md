@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/brotato/","updated":"2024-12-27T23:21:47.076-08:00"}
+{"permalink":"/videogames/brotato/","updated":"2024-12-27T23:21:47.076-08:00"}
 ---
 
 ![](https://cdn.cloudflare.steamstatic.com/steam/apps/1942280/header.jpg?t=1677509097)

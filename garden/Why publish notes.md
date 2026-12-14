@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/why-publish-notes/","title":"Why publish notes?"}
+{"permalink":"/why-publish-notes/","title":"Why publish notes?"}
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/scrollable-tiling-window-manager/"}
+{"permalink":"/concepts/scrollable-tiling-window-manager/"}
 ---
 
 

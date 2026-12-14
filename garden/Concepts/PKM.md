@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/pkm/","title":"Personal Knowledge Management","updated":"2025-04-21T22:48:59.445-07:00"}
+{"permalink":"/concepts/pkm/","title":"Personal Knowledge Management","updated":"2025-04-21T22:48:59.445-07:00"}
 ---
 
 

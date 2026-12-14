@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/streets-of-rogue/","updated":"2024-07-18T17:26:00.399-07:00"}
+{"permalink":"/videogames/streets-of-rogue/","updated":"2024-07-18T17:26:00.399-07:00"}
 ---
 
 

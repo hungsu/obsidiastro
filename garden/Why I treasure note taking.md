@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/why-i-treasure-note-taking/","tags":["🌱"]}
+{"permalink":"/why-i-treasure-note-taking/","tags":["🌱"]}
 ---
 
 

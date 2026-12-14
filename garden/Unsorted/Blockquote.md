@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/unsorted/blockquote/","title":"Blockquote","updated":"2025-03-22T00:32:41.812-07:00"}
+{"permalink":"/unsorted/blockquote/","title":"Blockquote","updated":"2025-03-22T00:32:41.812-07:00"}
 ---
 
 

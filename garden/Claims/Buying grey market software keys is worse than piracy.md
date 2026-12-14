@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/buying-grey-market-software-keys-is-worse-than-piracy/","tags":["claim"],"updated":"2025-05-30T15:20:16.647-07:00"}
+{"permalink":"/claims/buying-grey-market-software-keys-is-worse-than-piracy/","tags":["claim"],"updated":"2025-05-30T15:20:16.647-07:00"}
 ---
 
 If you buy software keys such as [[videogame\|videogames]] from unofficial channels, you are likely hurting the original software developer. Most software developers will beg that you pirate their software instead. You also risk losing the software later if your key was bought with a stolen credit card, and the software developer chooses to void your key.

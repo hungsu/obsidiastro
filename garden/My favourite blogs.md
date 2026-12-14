@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/my-favourite-blogs/","updated":"2025-08-19T14:57:40.736-07:00"}
+{"permalink":"/my-favourite-blogs/","updated":"2025-08-19T14:57:40.736-07:00"}
 ---
 
 

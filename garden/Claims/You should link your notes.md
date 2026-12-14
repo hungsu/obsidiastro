@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/you-should-link-your-notes/","updated":"2025-08-21T01:57:05.114-07:00"}
+{"permalink":"/claims/you-should-link-your-notes/","updated":"2025-08-21T01:57:05.114-07:00"}
 ---
 
 

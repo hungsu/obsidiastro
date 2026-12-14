@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/people/gwern-branwen/","updated":"2023-11-01T00:25:27.141-07:00"}
+{"permalink":"/people/gwern-branwen/","updated":"2023-11-01T00:25:27.141-07:00"}
 ---
 
 # Gwern Branwen

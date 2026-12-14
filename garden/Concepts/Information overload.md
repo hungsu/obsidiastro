@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/information-overload/","updated":"2024-08-05T09:44:39.745-07:00"}
+{"permalink":"/concepts/information-overload/","updated":"2024-08-05T09:44:39.745-07:00"}
 ---
 
 

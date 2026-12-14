@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/gear/nht-verve-subwoofer/","updated":"2025-08-20T23:48:22.695-07:00"}
+{"permalink":"/gear/nht-verve-subwoofer/","updated":"2025-08-20T23:48:22.695-07:00"}
 ---
 
 

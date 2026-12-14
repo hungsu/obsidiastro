@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/gear/nht-m5-monitor/","updated":"2025-08-20T22:53:08.251-07:00"}
+{"permalink":"/gear/nht-m5-monitor/","updated":"2025-08-20T22:53:08.251-07:00"}
 ---
 
 # NHT M5 Monitor

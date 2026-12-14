@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/zeigarnik-effect/","updated":"2024-08-05T09:33:27.373-07:00"}
+{"permalink":"/concepts/zeigarnik-effect/","updated":"2024-08-05T09:33:27.373-07:00"}
 ---
 
 

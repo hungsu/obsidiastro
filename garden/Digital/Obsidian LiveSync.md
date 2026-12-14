@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/digital/obsidian-live-sync/","updated":"2025-08-12T19:28:22.840-07:00"}
+{"permalink":"/digital/obsidian-live-sync/","updated":"2025-08-12T19:28:22.840-07:00"}
 ---
 
 # Obsidian LiveSync

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/there-is-no-good-reason-to-hate-trans-people/","tags":["claim","published"],"updated":"2025-05-30T22:20:17.201-07:00"}
+{"permalink":"/claims/there-is-no-good-reason-to-hate-trans-people/","tags":["claim"],"updated":"2025-05-30T22:20:17.201-07:00"}
 ---
 
 # There is no good reason to hate trans people

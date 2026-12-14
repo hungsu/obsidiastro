@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/slow-news-movement/","updated":"2025-05-31T09:02:55.659-07:00"}
+{"permalink":"/slow-news-movement/","updated":"2025-05-31T09:02:55.659-07:00"}
 ---
 
 

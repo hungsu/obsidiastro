@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/advice/advice-for-writing-better-note-titles/","title":"Advice for writing better note titles","tags":["🌲","advice"]}
+{"permalink":"/advice/advice-for-writing-better-note-titles/","title":"Advice for writing better note titles","tags":["🌲","advice"]}
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/movies/thor-love-and-thunder/","title":"Thor: Love and Thunder","updated":"2025-08-05T20:44:59.855-07:00"}
+{"permalink":"/movies/thor-love-and-thunder/","title":"Thor: Love and Thunder","updated":"2025-08-05T20:44:59.855-07:00"}
 ---
 
 

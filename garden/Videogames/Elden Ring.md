@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/elden-ring/","title":"Elden Ring","updated":"2025-03-22T00:32:51.813-07:00"}
+{"permalink":"/videogames/elden-ring/","title":"Elden Ring","updated":"2025-03-22T00:32:51.813-07:00"}
 ---
 
 

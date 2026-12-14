@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/you-work-20-more-than-you-can-safely-handle/","tags":["claim"],"updated":"2025-05-26T18:10:11.113-07:00"}
+{"permalink":"/claims/you-work-20-more-than-you-can-safely-handle/","tags":["claim"],"updated":"2025-05-26T18:10:11.113-07:00"}
 ---
 
 
