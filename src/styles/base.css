@@ -53,6 +53,7 @@ h1 {
 	text-transform: var(--h1-case);
 	color: var(--h1-color);
 	margin-top: 0.5em;
+	text-align: center;
 }
 
 h2 {
