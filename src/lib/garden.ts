@@ -1,4 +1,5 @@
 import { buildBacklinks, type Backlink } from './backlinks';
+import { buildNoteTree } from './note-tree';
 import { readVault } from './vault';
 import { NoteIndex, type NoteRef } from './wikilinks';
 
@@ -6,6 +7,9 @@ import { NoteIndex, type NoteRef } from './wikilinks';
 const vault = readVault();
 
 export const noteIndex = new NoteIndex(vault.map((note) => note.ref));
+
+/** Every note, grouped by folder, for the sidebar. */
+export const noteTree = buildNoteTree(vault.map((note) => note.ref));
 
 const backlinks = buildBacklinks(vault, noteIndex);
 

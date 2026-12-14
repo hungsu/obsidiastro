@@ -13,6 +13,6 @@ const { Content, headings } = await render(note);
 const title = noteFor(note.id)?.title ?? note.id;
 ---
 
-<Note title={title} hasOwnHeading={headings[0]?.depth === 1} backlinks={backlinksTo(note.id)}>
+<Note title={title} hasOwnHeading={headings[0]?.depth === 1} backlinks={backlinksTo(note.id)} currentSlug={note.id}>
 	<Content />
 </Note>

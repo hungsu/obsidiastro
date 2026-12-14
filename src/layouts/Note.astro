@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import NotesSidebar from '../components/NotesSidebar.astro';
 import type { Backlink } from '../lib/backlinks';
 
 interface Props {
@@ -8,9 +9,11 @@ interface Props {
 	/** Most notes open with their own `# Title`; only add one when they don't. */
 	hasOwnHeading?: boolean;
 	backlinks: Backlink[];
+	/** The note this page shows, so the sidebar can mark it. */
+	currentSlug?: string;
 }
 
-const { title, hasOwnHeading = false, backlinks } = Astro.props;
+const { title, hasOwnHeading = false, backlinks, currentSlug } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,6 +25,7 @@ const { title, hasOwnHeading = false, backlinks } = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body>
+		<NotesSidebar currentSlug={currentSlug} />
 		<header>
 			<a href="/">Garden</a>
 		</header>

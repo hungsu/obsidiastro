@@ -1,0 +1,211 @@
+---
+import { noteTree } from '../lib/garden';
+
+interface Props {
+	/** The note being read: highlighted, with its folder open. */
+	currentSlug?: string;
+}
+
+const { currentSlug } = Astro.props;
+const current = (slug: string) => (slug === currentSlug ? 'page' : undefined);
+---
+
+<button class="open" type="button" popovertarget="notes-sidebar" aria-label="All notes">
+	<svg width="18" height="14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18"></path></svg>
+</button>
+
+<nav id="notes-sidebar" popover="manual" aria-label="All notes">
+	<button type="button" popovertarget="notes-sidebar" popovertargetaction="hide" aria-label="Close">
+		<svg width="14" height="14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke-linecap="round"></path></svg>
+	</button>
+	<ul>
+		{
+			noteTree.map((entry) =>
+				entry.kind === 'note' ? (
+					<li>
+						<a href={`/${entry.slug}/`} aria-current={current(entry.slug)}>{entry.name}</a>
+					</li>
+				) : (
+					<li>
+						<details open={entry.notes.some((note) => note.slug === currentSlug)}>
+							<summary>
+								{entry.name} <span class="count">{entry.notes.length}</span>
+							</summary>
+							<ul>
+								{entry.notes.map((note) => (
+									<li>
+										<a href={`/${note.slug}/`} aria-current={current(note.slug)}>{note.name}</a>
+									</li>
+								))}
+							</ul>
+						</details>
+					</li>
+				),
+			)
+		}
+	</ul>
+</nav>
+
+{/* Inline, so a remembered sidebar is there at first paint. Opening and closing work without it. */}
+<script is:inline>
+	(() => {
+		const sidebar = document.getElementById('notes-sidebar');
+		if (!sidebar.showPopover) return; // Hidden by the @supports rule below.
+
+		// Matches the media query below: wide enough for the sidebar to fit beside the text, with room
+		// for fonts whose `ch`, and so --measure, is wide. Georgia's makes the column about 650px.
+		const wide = matchMedia('(min-width: 1264px)');
+		const isOpen = () => sidebar.matches(':popover-open');
+
+		const showCurrent = () => {
+			const link = sidebar.querySelector('[aria-current]');
+			if (!link) return;
+			const offset = link.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+			if (offset > sidebar.clientHeight - 80) sidebar.scrollTop += offset - sidebar.clientHeight / 2;
+		};
+
+		sidebar.addEventListener('toggle', () => {
+			if (isOpen()) showCurrent();
+			if (!wide.matches) return;
+			try {
+				sessionStorage.setItem('notes-sidebar', isOpen() ? 'open' : 'closed');
+			} catch {} // Storage can be blocked; the sidebar just isn't remembered.
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && isOpen()) sidebar.hidePopover();
+		});
+
+		// Where the sidebar covers the page, a tap outside dismisses it. Scrolling doesn't: that ends
+		// in pointercancel, not pointerup.
+		document.addEventListener('pointerup', (event) => {
+			if (wide.matches || !isOpen() || sidebar.contains(event.target)) return;
+			if (event.target.closest('[popovertarget="notes-sidebar"]')) return;
+			sidebar.hidePopover();
+		});
+
+		// Close before leaving, or the Back button can restore the page with the sidebar over it.
+		sidebar.addEventListener('click', (event) => {
+			if (!wide.matches && event.target.closest('a')) sidebar.hidePopover();
+		});
+
+		try {
+			if (wide.matches && sessionStorage.getItem('notes-sidebar') === 'open') {
+				sidebar.showPopover();
+				showCurrent();
+			}
+		} catch {}
+	})();
+</script>
+
+<style>
+	/*
+	 * The icons are drawn to the edges of their boxes, so this padding alone places them: in line
+	 * with the page's text, and as far from the top as from the left.
+	 */
+	button {
+		display: block;
+		padding: var(--page-padding);
+		border: 0;
+		background: none;
+		color: var(--color-text);
+		cursor: pointer;
+	}
+
+	button:hover {
+		color: var(--color-accent);
+	}
+
+	svg {
+		display: block;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+	}
+
+	/* Scrolls away with the page. The close button opens up in the same spot. */
+	.open {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	nav {
+		position: fixed;
+		inset: 0 auto 0 0;
+		width: 280px;
+		max-width: 85vw;
+		height: auto;
+		margin: 0;
+		padding: 0 16px 24px 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border: 0;
+		border-right: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-size: 15px;
+		line-height: 1.35;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0 0 0 var(--page-padding);
+		list-style: none;
+	}
+
+	/* Line notes up with their folder's name, past the disclosure triangle. */
+	details ul {
+		padding-left: 16px;
+	}
+
+	li + li {
+		margin: 0;
+	}
+
+	a,
+	summary {
+		display: block;
+		padding-block: 5px;
+		overflow-wrap: anywhere;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover,
+	summary:hover {
+		color: var(--color-accent);
+	}
+
+	a[aria-current] {
+		color: var(--color-accent);
+		font-weight: 700;
+	}
+
+	summary {
+		display: list-item;
+		cursor: pointer;
+	}
+
+	.count {
+		color: var(--color-muted);
+		font-size: 0.85em;
+	}
+
+	/* Without popover support the sidebar would be stuck open over the page. */
+	@supports not selector(:popover-open) {
+		.open,
+		nav {
+			display: none;
+		}
+	}
+
+	@media not (min-width: 1264px) {
+		nav {
+			box-shadow: 0 0 24px rgb(0 0 0 / 0.25);
+		}
+	}
+</style>

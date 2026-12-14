@@ -31,6 +31,14 @@ header {
 	padding-block: 0.5em 1.5em;
 }
 
+/* Sit beside the sidebar button, on a line as tall as its icon so the two are level. */
+@media (max-width: 700px) {
+	header {
+		padding: 0 0 2em 3rem;
+		line-height: 14px;
+	}
+}
+
 h1,
 h2,
 h3,
