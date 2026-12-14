@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/evergreen-note/"}
+{"permalink":"/concepts/evergreen-note/"}
 ---
 
 # Evergreen Note

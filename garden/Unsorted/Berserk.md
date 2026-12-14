@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/unsorted/berserk/","title":"Berserk","updated":"2025-04-22T11:55:21.793-07:00"}
+{"permalink":"/unsorted/berserk/","title":"Berserk","updated":"2025-04-22T11:55:21.793-07:00"}
 ---
 
 ![berserk-banner.jpg](/img/user/Embeds/berserk-banner.jpg)

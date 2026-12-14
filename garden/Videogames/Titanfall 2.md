@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/titanfall-2/","updated":"2023-06-01T00:41:02.307-07:00"}
+{"permalink":"/videogames/titanfall-2/","updated":"2023-06-01T00:41:02.307-07:00"}
 ---
 
 ![](https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/header.jpg?t=1668565264)

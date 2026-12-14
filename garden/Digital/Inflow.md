@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/digital/inflow/"}
+{"permalink":"/digital/inflow/"}
 ---
 
 ![](https://assets.website-files.com/623a0043a408ef2cbfc81880/623c636bbd8737ef5d6a3bcd_inflow_logo_horizontal_black%201.svg)

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/advice/programs-coaching-and-therapy-for-adhd/","tags":["advice"],"updated":"2023-12-04T00:53:07.461-08:00"}
+{"permalink":"/advice/programs-coaching-and-therapy-for-adhd/","tags":["advice"],"updated":"2023-12-04T00:53:07.461-08:00"}
 ---
 
 

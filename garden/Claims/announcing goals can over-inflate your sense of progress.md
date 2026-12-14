@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/announcing-goals-can-over-inflate-your-sense-of-progress/","tags":["claim"],"updated":"2025-01-15T09:09:07.000-08:00"}
+{"permalink":"/claims/announcing-goals-can-over-inflate-your-sense-of-progress/","tags":["claim"],"updated":"2025-01-15T09:09:07.000-08:00"}
 ---
 
 # Announcing goals can over-inflate your sense of progress

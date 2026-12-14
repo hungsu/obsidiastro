@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/digital/quartz-by-jacky/","title":"Quartz","updated":"2024-12-13T11:09:12.000-08:00"}
+{"permalink":"/digital/quartz-by-jacky/","title":"Quartz","updated":"2024-12-13T11:09:12.000-08:00"}
 ---
 
 

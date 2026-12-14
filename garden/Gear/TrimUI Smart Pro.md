@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/gear/trim-ui-smart-pro/","updated":"2025-07-02T21:32:45.213-07:00"}
+{"permalink":"/gear/trim-ui-smart-pro/","updated":"2025-07-02T21:32:45.213-07:00"}
 ---
 
 ![trimui-smart-pro.jpg](/img/user/Embeds/trimui-smart-pro.jpg)

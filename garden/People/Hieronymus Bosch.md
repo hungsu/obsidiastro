@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/people/hieronymus-bosch/","title":"Hieronymus Bosch","updated":"2023-02-14T12:10:05.406-08:00"}
+{"permalink":"/people/hieronymus-bosch/","title":"Hieronymus Bosch","updated":"2023-02-14T12:10:05.406-08:00"}
 ---
 
 ![](https://pbs.twimg.com/media/FXKbIdTXwAIPfzw?format=jpg&name=900x900)

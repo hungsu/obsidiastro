@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/display-font/"}
+{"permalink":"/concepts/display-font/"}
 ---
 
 # Display font

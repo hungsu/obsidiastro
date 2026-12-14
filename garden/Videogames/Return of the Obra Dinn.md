@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/return-of-the-obra-dinn/","tags":["finished","#given-to-me"],"updated":"2025-08-13T18:58:21.896-07:00"}
+{"permalink":"/videogames/return-of-the-obra-dinn/","tags":["finished","#given-to-me"],"updated":"2025-08-13T18:58:21.896-07:00"}
 ---
 
 

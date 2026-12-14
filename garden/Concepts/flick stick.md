@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/flick-stick/"}
+{"permalink":"/concepts/flick-stick/"}
 ---
 
 # Flick stick

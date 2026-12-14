@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/blog/linus-tech-tips-said-i-should-build-my-own-home-theatre/","updated":"2025-08-20T22:53:08.316-07:00"}
+{"permalink":"/blog/linus-tech-tips-said-i-should-build-my-own-home-theatre/","updated":"2025-08-20T22:53:08.316-07:00"}
 ---
 
 # Linus Tech Tips said I should build my own home theatre

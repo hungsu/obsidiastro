@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/easy-mistake/","updated":"2025-05-31T09:42:23.855-07:00"}
+{"permalink":"/concepts/easy-mistake/","updated":"2025-05-31T09:42:23.855-07:00"}
 ---
 
 # Easy mistake

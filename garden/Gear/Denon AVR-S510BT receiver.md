@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/gear/denon-avr-s510-bt-receiver/","updated":"2025-08-20T23:07:59.452-07:00"}
+{"permalink":"/gear/denon-avr-s510-bt-receiver/","updated":"2025-08-20T23:07:59.452-07:00"}
 ---
 
 ![EL_avrs510bt_e3_bk_fr_DNTXILrzxcrpcc.jpg](/img/user/EL_avrs510bt_e3_bk_fr_DNTXILrzxcrpcc.jpg)

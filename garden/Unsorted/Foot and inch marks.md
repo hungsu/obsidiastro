@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/unsorted/foot-and-inch-marks/","updated":"2023-10-31T23:37:12.678-07:00"}
+{"permalink":"/unsorted/foot-and-inch-marks/","updated":"2023-10-31T23:37:12.678-07:00"}
 ---
 
 # Foot ′ & inch ″ marks

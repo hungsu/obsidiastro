@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/digital/page-speed-insights/","updated":"2025-08-21T01:39:36.119-07:00"}
+{"permalink":"/digital/page-speed-insights/","updated":"2025-08-21T01:39:36.119-07:00"}
 ---
 
 # PageSpeed Insights

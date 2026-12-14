@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/every-productivity-system-stops-working-eventually/","tags":["claim","published"],"updated":"2025-05-30T21:56:29.635-07:00"}
+{"permalink":"/claims/every-productivity-system-stops-working-eventually/","tags":["claim"],"updated":"2025-05-30T21:56:29.635-07:00"}
 ---
 
 # Every productivity system stops working eventually

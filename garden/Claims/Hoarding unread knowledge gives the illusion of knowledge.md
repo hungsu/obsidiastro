@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/hoarding-unread-knowledge-gives-the-illusion-of-knowledge/","tags":["claim","published"],"updated":"2025-05-30T21:58:24.337-07:00"}
+{"permalink":"/claims/hoarding-unread-knowledge-gives-the-illusion-of-knowledge/","tags":["claim"],"updated":"2025-05-30T21:58:24.337-07:00"}
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/gear/7-hertz-timeless-earphones/","updated":"2025-07-29T12:28:45.652-07:00"}
+{"permalink":"/gear/7-hertz-timeless-earphones/","updated":"2025-07-29T12:28:45.652-07:00"}
 ---
 
 

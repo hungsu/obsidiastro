@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/digital/digital-garden-plugin/","updated":"2025-08-20T23:52:51.498-07:00"}
+{"permalink":"/digital/digital-garden-plugin/","updated":"2025-08-20T23:52:51.498-07:00"}
 ---
 
 

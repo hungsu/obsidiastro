@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/done-lists-are-better-than-todo-lists/","tags":["claim","published"],"updated":"2025-05-30T19:35:56.194-07:00"}
+{"permalink":"/claims/done-lists-are-better-than-todo-lists/","tags":["claim"],"updated":"2025-05-30T19:35:56.194-07:00"}
 ---
 
 

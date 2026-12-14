@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/claims/emailing-after-an-interview-raises-your-chances/","tags":["claim","published"],"updated":"2025-05-30T21:51:29.933-07:00"}
+{"permalink":"/claims/emailing-after-an-interview-raises-your-chances/","tags":["claim"],"updated":"2025-05-30T21:51:29.933-07:00"}
 ---
 
 

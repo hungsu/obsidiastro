@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/people/dan-luu/","updated":"2024-08-13T08:42:32.433-07:00"}
+{"permalink":"/people/dan-luu/","updated":"2024-08-13T08:42:32.433-07:00"}
 ---
 
 

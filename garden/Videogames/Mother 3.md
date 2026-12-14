@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/mother-3/","tags":["videogame"]}
+{"permalink":"/videogames/mother-3/","tags":["videogame"]}
 ---
 
 

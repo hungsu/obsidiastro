@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/interstitial-journaling/","updated":"2024-03-20T06:47:00.402-07:00"}
+{"permalink":"/concepts/interstitial-journaling/","updated":"2024-03-20T06:47:00.402-07:00"}
 ---
 
 

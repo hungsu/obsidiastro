@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/people/maggie-appleton/","title":"Maggie Appleton","updated":"2025-06-03T07:49:28.631-07:00"}
+{"permalink":"/people/maggie-appleton/","title":"Maggie Appleton","updated":"2025-06-03T07:49:28.631-07:00"}
 ---
 
 

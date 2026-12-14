@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/videogames/diablo-4/","tags":["finished"],"updated":"2025-08-20T18:40:53.858-07:00"}
+{"permalink":"/videogames/diablo-4/","tags":["finished"],"updated":"2025-08-20T18:40:53.858-07:00"}
 ---
 
 

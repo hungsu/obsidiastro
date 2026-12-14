@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/unsorted/drop-cap/","updated":"2025-05-12T01:53:25.452-07:00"}
+{"permalink":"/unsorted/drop-cap/","updated":"2025-05-12T01:53:25.452-07:00"}
 ---
 
 

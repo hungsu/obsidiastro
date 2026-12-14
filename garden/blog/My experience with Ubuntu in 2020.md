@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/blog/my-experience-with-ubuntu-in-2020/","title":"My experience with Ubuntu in 2020","updated":"2024-10-18T12:06:32.000-07:00"}
+{"permalink":"/blog/my-experience-with-ubuntu-in-2020/","title":"My experience with Ubuntu in 2020","updated":"2024-10-18T12:06:32.000-07:00"}
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/hero-s-journey/","title":"Hero’s Journey"}
+{"permalink":"/concepts/hero-s-journey/","title":"Hero’s Journey"}
 ---
 
 ![notes/images/Heros_Journey_diagram.jpg](/img/user/Vaults/quartz/content/notes/images/Heros_Journey_diagram.jpg)

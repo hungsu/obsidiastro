@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/my-favourite-things-of-2024/","updated":"2025-08-06T08:28:17.887-07:00"}
+{"permalink":"/my-favourite-things-of-2024/","updated":"2025-08-06T08:28:17.887-07:00"}
 ---
 
 # My favourite things of 2024

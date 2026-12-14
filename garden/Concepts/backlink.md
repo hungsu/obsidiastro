@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/backlink/","title":"Backlink"}
+{"permalink":"/concepts/backlink/","title":"Backlink"}
 ---
 
 

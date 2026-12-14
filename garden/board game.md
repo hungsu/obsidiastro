@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/board-game/","updated":"2025-08-05T13:32:52.388-07:00"}
+{"permalink":"/board-game/","updated":"2025-08-05T13:32:52.388-07:00"}
 ---
 
 # Board Game

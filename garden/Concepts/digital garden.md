@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/concepts/digital-garden/","title":"Digital garden","tags":["🌱"],"updated":"2025-08-19T14:56:22.250-07:00"}
+{"permalink":"/concepts/digital-garden/","title":"Digital garden","tags":["🌱"],"updated":"2025-08-19T14:56:22.250-07:00"}
 ---
 
 

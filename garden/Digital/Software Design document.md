@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/digital/software-design-document/","updated":"2025-03-22T00:30:12.181-07:00"}
+{"permalink":"/digital/software-design-document/","updated":"2025-03-22T00:30:12.181-07:00"}
 ---
 
 
