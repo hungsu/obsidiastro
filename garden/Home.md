@@ -5,13 +5,11 @@
 
 ![Venice-beach-with-ebike.jpg](/img/user/Embeds/Venice-beach-with-ebike.jpg)
 
-G'day! I'm Hung-Su and these are my notes, in the form of a [[Concepts/digital garden\|digital garden]] 😀 They are of varying levels of quality, but they're all 100% written by me. Generative AI is never used at any part of the process of anything on this blog. You might be curious about [[Why publish notes\|why I publish notes]].
+G'day! I'm Hung-Su and these are my notes, in the form of a [[Concepts/digital garden\|digital garden]] 😀 They are of varying levels of quality, but they're all 100% written by me. Generative AI is never used to write anything on this blog. You might be curious about [[Why publish notes\|why I publish notes]]. I write everything in [[Digital/Obsidian|Obsidian]], and publish with Astro and [[Digital/Netlify|Netlify]]. I did a [Twitch stream](https://www.youtube.com/watch?v=jASsctBxZk4) about [[Concepts/PKM\|Personal Knowledge Management]] once! 
 
-My oldest hobby is playing [[videogame\|videogames]], usually on [[Gear/my computer\|my computer]]. I'm currently playing [[Videogames/Baldur's Gate 3\|Baldur's Gate 3]] , [[Videogames/PEAK (2025)\|PEAK]], and [[Videogames/Yakuza 0\|Yakuza 0]]. My childhood playing videogames is directly responsible for my present day career in [[UI engineering\|UI engineering]].
+My oldest hobby is playing [[videogame\|videogames]], usually on [[Gear/my computer\|my computer]]. My current fixations are *Chained Beasts* and *Mortuus*, but I'm looking forward to *No Rest for the Wicked*. My childhood playing videogames is directly responsible for my present day career in [[UI engineering\|UI engineering]].
 
-I thoroughly enjoy note taking and [[Concepts/PKM\|Personal Knowledge Management]], using [[Digital/Obsidian\|Obsidian]]. I did a [Twitch stream](https://www.youtube.com/watch?v=jASsctBxZk4) about them once! This website you're reading was made with the [[Digital/Digital Garden plugin\|Digital Garden plugin]] by Ole Eskild, [[Unsorted/Github\|Github]], and [[Digital/Netlify\|Netlify]]. 
-
-I enjoy UI and UX design, especially [[Unsorted/typography\|typography]]. This website is using an Obsidian theme I designed and made myself, called [Typomagical](https://github.com/hungsu/typomagical-obsidian).
+I enjoy UI and UX design, especially [[Unsorted/typography\|typography]]. I designed and maintain an Obsidian theme called [Typomagical](https://github.com/hungsu/typomagical-obsidian).
 
 This site doesn’t use ads, cookies, or analytics and never will. I’m privacy first.
 
