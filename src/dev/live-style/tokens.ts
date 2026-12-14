@@ -138,6 +138,8 @@ export const TOKENS: Token[] = [
 	{ group: 'Callouts', name: '--callout-tint', label: 'Background tint', kind: 'range', min: 0, max: 30, step: 1, unit: '%' },
 	{ group: 'Callouts', name: '--callout-border', label: 'Left border', kind: 'range', min: 0, max: 8, step: 0.5, unit: 'px' },
 	{ group: 'Callouts', name: '--callout-radius', label: 'Corner radius', kind: 'range', min: 0, max: 1.5, step: 0.05, unit: 'rem' },
+	{ group: 'Transitions', name: '--page-fade-duration', label: 'Page fade', kind: 'range', min: 0, max: 1000, step: 10, unit: 'ms' },
+	{ group: 'Transitions', name: '--title-morph-duration', label: 'Title morph', kind: 'range', min: 0, max: 1000, step: 10, unit: 'ms' },
 ];
 
 const tokensByName = new Map<string, Token>(TOKENS.map((token) => [token.name, token]));

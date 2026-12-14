@@ -29,10 +29,10 @@ const { title, hasOwnHeading = false, backlinks, currentSlug } = Astro.props;
 		<NotesSidebar currentSlug={currentSlug} />
 		<header>
 			{/* The home note's own title is the site name. */}
-			{currentSlug !== entrySlug && <a href="/">Hung-Su's Clues</a>}
+			{currentSlug !== entrySlug && <a href="/"><span class="site-name">Hung-Su's Clues</span></a>}
 		</header>
 		<main>
-			<article>
+			<article class:list={{ home: currentSlug === entrySlug }}>
 				{!hasOwnHeading && <h1>{title}</h1>}
 				<slot />
 			</article>

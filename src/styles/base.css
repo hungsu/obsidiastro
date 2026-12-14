@@ -206,3 +206,43 @@ aside {
 	color: var(--color-muted);
 	font-size: 0.9em;
 }
+
+/*
+ * Page transitions. Pages crossfade, while the sidebar and menu button (named in NotesSidebar.astro)
+ * stay put. Browsers without support just navigate.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+	animation-duration: var(--page-fade-duration);
+}
+
+/* The site name in the header grows into the home note's title, and back. */
+.site-name,
+.home > h1:first-of-type {
+	view-transition-name: site-name;
+}
+
+/* Shrink-wrapped, so the morph scales the text and not the empty space beside it. */
+.home > h1:first-of-type {
+	width: fit-content;
+	margin-inline: auto;
+}
+
+::view-transition-group(site-name),
+::view-transition-old(site-name),
+::view-transition-new(site-name) {
+	animation-duration: var(--title-morph-duration);
+}
+
+/* Fill the moving box, so both versions of the name stay the same size throughout. */
+::view-transition-old(site-name),
+::view-transition-new(site-name) {
+	height: 100%;
+}

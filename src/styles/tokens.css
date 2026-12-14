@@ -30,4 +30,6 @@
 	--callout-tint: 8%;
 	--callout-border: 3px;
 	--callout-radius: 0;
+	--page-fade-duration: 150ms;
+	--title-morph-duration: 250ms;
 }
