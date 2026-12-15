@@ -1,0 +1,9 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "obsidiastro",
+	"compatibility_date": "2026-12-14",
+	// Static site only: Cloudflare serves the built files, no Worker script runs.
+	"assets": {
+		"directory": "./dist"
+	}
+}

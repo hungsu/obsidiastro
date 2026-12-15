@@ -15,6 +15,9 @@ interface Props {
 }
 
 const { title, hasOwnHeading = false, backlinks, currentSlug } = Astro.props;
+
+/** Cloudflare Web Analytics site token. Unset (e.g. in dev) means no beacon. */
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 
 <!doctype html>
@@ -52,5 +55,15 @@ const { title, hasOwnHeading = false, backlinks, currentSlug } = Astro.props;
 				)
 			}
 		</main>
+		{
+			beaconToken && (
+				<script
+					is:inline
+					defer
+					src="https://static.cloudflareinsights.com/beacon.min.js"
+					data-cf-beacon={JSON.stringify({ token: beaconToken })}
+				/>
+			)
+		}
 	</body>
 </html>
