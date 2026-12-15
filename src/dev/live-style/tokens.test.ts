@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cleanValues, FONTS, parseTokensCss, renderTokensCss, TOKENS } from './tokens';
+import { cleanValues, FONTS, parseTokensCss, fontVariants, previewFontUrl, renderTokensCss, TOKENS, webFontsIn } from './tokens';
 
 const tokensCss = readFileSync(new URL('../../styles/tokens.css', import.meta.url), 'utf8');
 
@@ -66,27 +66,10 @@ describe('tokens.css', () => {
 });
 
 describe('renderTokensCss', () => {
-	it('imports the Google fonts in use, once each', () => {
-		const css = renderTokensCss({
-			...onDeviceFonts(),
-			'--font-body': '"Source Serif 4", serif',
-			'--font-heading': '"Source Serif 4", serif',
-		});
-		expect(css).toContain(
-			'@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap");',
-		);
+	it('does not load fonts itself: Astro self-hosts them', () => {
+		const css = renderTokensCss({ ...onDeviceFonts(), '--font-body': '"Source Serif 4", serif' });
+		expect(css).not.toContain('@import');
 		expect(parseTokensCss(css)['--font-body']).toBe('"Source Serif 4", serif');
-	});
-
-	it('requests only the axes each display font has', () => {
-		const css = renderTokensCss({
-			...onDeviceFonts(),
-			'--h1-font': '"Playfair Display", serif',
-			'--font-heading': '"Bebas Neue", sans-serif',
-		});
-		expect(css).toContain(
-			'@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");',
-		);
 	});
 
 	it('keeps declarations it does not know about', () => {
@@ -94,6 +77,48 @@ describe('renderTokensCss', () => {
 			'--font-size': '18px',
 			'--extra': '3px',
 		});
+	});
+});
+
+describe('webFontsIn', () => {
+	it('lists each web font once, with the tokens that use it, and skips fonts on the device', () => {
+		const uses = webFontsIn({
+			...onDeviceFonts(),
+			'--font-body': '"Source Serif 4", serif',
+			'--font-heading': '"Playfair Display", serif',
+			'--h1-font': '"Playfair Display", serif',
+		});
+		expect(uses.map(({ font, cssVariable, tokens }) => ({ family: font.family, fallback: font.fallback, cssVariable, tokens }))).toEqual([
+			{ family: 'Source Serif 4', fallback: 'serif', cssVariable: '--webfont-source-serif-4', tokens: ['--font-body'] },
+			{ family: 'Playfair Display', fallback: 'serif', cssVariable: '--webfont-playfair-display', tokens: ['--h1-font', '--font-heading'] },
+		]);
+	});
+
+	it('finds nothing when every font is on the device', () => {
+		expect(webFontsIn(onDeviceFonts())).toEqual([]);
+	});
+});
+
+describe('fontVariants', () => {
+	const font = (family: string) => FONTS.find((f) => f.family === family)!;
+
+	it('turns Google axes into the weights and styles Astro asks Fontsource for', () => {
+		expect(fontVariants(font('Source Serif 4'))).toEqual({ weights: ['400', '700'], styles: ['normal', 'italic'] });
+		expect(fontVariants(font('Playfair Display'))).toEqual({ weights: ['400 900'], styles: ['normal', 'italic'] });
+		expect(fontVariants(font('Oswald'))).toEqual({ weights: ['200 700'], styles: ['normal'] });
+		expect(fontVariants(font('DM Serif Display'))).toEqual({ weights: ['400'], styles: ['normal', 'italic'] });
+		expect(fontVariants(font('Bebas Neue'))).toEqual({ weights: ['400'], styles: ['normal'] });
+	});
+});
+
+describe('previewFontUrl', () => {
+	it('requests only the axes each font has', () => {
+		const font = (family: string) => FONTS.find((f) => f.family === family)!;
+		expect(previewFontUrl(font('Source Serif 4'))).toBe(
+			'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap',
+		);
+		expect(previewFontUrl(font('Bebas Neue'))).toBe('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+		expect(previewFontUrl(FONTS[0]!)).toBeUndefined();
 	});
 });
 

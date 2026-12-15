@@ -1,0 +1,17 @@
+---
+/**
+ * The web fonts saved in tokens.css, self-hosted through Astro's Fonts API (registered in
+ * astro.config.ts). Astro names each family with a hash, so the font tokens are pointed at the
+ * variables it defines. `:root:root` outranks tokens.css; the live style controller's inline
+ * values still outrank this in dev.
+ */
+import { Font } from 'astro:assets';
+import tokensCss from '../styles/tokens.css?raw';
+import { parseTokensCss, webFontsIn } from '../dev/live-style/tokens';
+
+const fonts = webFontsIn(parseTokensCss(tokensCss));
+const overrides = fonts.flatMap(({ cssVariable, tokens }) => tokens.map((token) => `${token}: var(${cssVariable});`));
+---
+
+{fonts.map(({ cssVariable }) => <Font cssVariable={cssVariable as import('astro:assets').CssVariable} />)}
+{overrides.length > 0 && <style is:inline set:html={`:root:root { ${overrides.join(' ')} }`} />}

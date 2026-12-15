@@ -1,8 +1,8 @@
 /*
  * Design tokens. During `astro dev`, the style controller at /__style/ changes these live
- * on every open page, and its Save button rewrites this file.
+ * on every open page, and its Save button rewrites this file. Web fonts set here are
+ * self-hosted through Astro's Fonts API: see astro.config.ts and src/components/WebFonts.astro.
  */
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
 
 :root {
 	--font-body: ui-serif, Georgia, Cambria, "Times New Roman", serif;

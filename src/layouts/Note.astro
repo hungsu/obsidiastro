@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import NotesSidebar from '../components/NotesSidebar.astro';
+import WebFonts from '../components/WebFonts.astro';
 import type { Backlink } from '../lib/backlinks';
 import { entrySlug } from '../lib/garden';
 
@@ -27,6 +28,7 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title}</title>
+		<WebFonts />
 	</head>
 	<body>
 		<NotesSidebar currentSlug={currentSlug} />

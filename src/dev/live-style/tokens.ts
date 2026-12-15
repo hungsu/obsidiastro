@@ -42,26 +42,32 @@ export interface FontOption {
 	label: string;
 	stack: string;
 	category: FontCategory;
-	/** Google Fonts family name, when the font has to be loaded from there. */
-	google?: string;
 	/**
-	 * Google Fonts axes to request, as in `family=Name:<axes>`. Asking for a weight or italic a
-	 * family doesn't have fails the whole request, so display fonts list exactly what they have.
+	 * Family name, for fonts that aren't on the device. Saved ones are self-hosted through Astro's
+	 * Fonts API (see `webFontsIn`); the dev-only live preview loads them from Google Fonts.
+	 */
+	family?: string;
+	/** The generic family the stack falls back to, for web fonts. */
+	fallback?: string;
+	/**
+	 * Google Fonts axes the live preview requests, as in `family=Name:<axes>`. Asking for a weight or
+	 * italic a family doesn't have fails the whole request, so display fonts list exactly what they have.
 	 */
 	axes?: string;
 }
 
 const TEXT_AXES = 'ital,wght@0,400;0,700;1,400';
 
-const google = (category: FontCategory, family: string, fallback: string, axes?: string): FontOption => ({
+const web = (category: FontCategory, family: string, fallback: string, axes?: string): FontOption => ({
 	label: family,
 	stack: `"${family}", ${fallback}`,
 	category,
-	google: family,
+	family,
+	fallback,
 	axes: axes ?? (category === 'Text' ? TEXT_AXES : undefined),
 });
-const text = (family: string, fallback: string) => google('Text', family, fallback);
-const display = (family: string, fallback: string, axes?: string) => google('Display', family, fallback, axes);
+const text = (family: string, fallback: string) => web('Text', family, fallback);
+const display = (family: string, fallback: string, axes?: string) => web('Display', family, fallback, axes);
 
 export const FONTS: FontOption[] = [
 	{ category: 'On device', label: 'System sans', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
@@ -186,11 +192,58 @@ export function cleanValues(input: unknown): Record<string, string> {
 	return clean;
 }
 
-export function googleFontsUrl(fonts: FontOption[]): string | undefined {
-	const params = [...new Set(fonts.filter((font) => font.google))]
-		.sort((a, b) => a.google!.localeCompare(b.google!))
-		.map((font) => `family=${font.google!.replaceAll(' ', '+')}${font.axes ? `:${font.axes}` : ''}`);
-	return params.length > 0 ? `https://fonts.googleapis.com/css2?${params.join('&')}&display=swap` : undefined;
+/** Dev only: a Google Fonts stylesheet for previewing a web font live, before it is saved. */
+export function previewFontUrl(font: FontOption): string | undefined {
+	if (!font.family) return undefined;
+	return `https://fonts.googleapis.com/css2?family=${font.family.replaceAll(' ', '+')}${font.axes ? `:${font.axes}` : ''}&display=swap`;
+}
+
+/**
+ * The weights and styles a web font has, from its Google axes, in the form Astro's Fonts API takes.
+ * A weight range such as `400..900` is a variable font and becomes `"400 900"`.
+ */
+export function fontVariants(font: FontOption): { weights: [string, ...string[]]; styles: [FontStyle, ...FontStyle[]] } {
+	const [tags = '', tuples = ''] = (font.axes ?? '').split('@');
+	const axes = tags.split(',');
+	const values = tuples ? tuples.split(';').map((tuple) => tuple.split(',')) : [];
+	const column = (axis: string) => {
+		const index = axes.indexOf(axis);
+		return index < 0 ? [] : [...new Set(values.map((tuple) => tuple[index]!))];
+	};
+	const weights = column('wght').map((weight) => weight.replace('..', ' '));
+	const styles = column('ital').map((ital): FontStyle => (ital === '1' ? 'italic' : 'normal'));
+	return {
+		weights: weights.length > 0 ? (weights as [string, ...string[]]) : ['400'],
+		styles: styles.length > 0 ? (styles as [FontStyle, ...FontStyle[]]) : ['normal'],
+	};
+}
+
+type FontStyle = 'normal' | 'italic';
+
+export interface WebFontUse {
+	font: FontOption & { family: string; fallback: string };
+	/** The variable Astro's Fonts API defines for the self-hosted font. */
+	cssVariable: TokenName;
+	/** The font tokens set to this font. */
+	tokens: TokenName[];
+}
+
+/** The web fonts that the given token values use, once each, with the tokens that use them. */
+export function webFontsIn(values: Record<string, string>): WebFontUse[] {
+	const uses = new Map<string, WebFontUse>();
+	for (const token of TOKENS) {
+		const value = values[token.name];
+		const font = token.kind === 'font' && value !== undefined ? fontFor(value) : undefined;
+		if (!font?.family || !font.fallback) continue;
+		const use = uses.get(font.family) ?? {
+			font: font as WebFontUse['font'],
+			cssVariable: `--webfont-${font.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+			tokens: [],
+		};
+		use.tokens.push(token.name);
+		uses.set(font.family, use);
+	}
+	return [...uses.values()];
 }
 
 /** Custom properties declared in a stylesheet, in order. */
@@ -206,18 +259,12 @@ export function renderTokensCss(values: Record<string, string>): string {
 	const names = [...TOKENS.map((token) => token.name).filter((name) => name in values)];
 	for (const name of Object.keys(values)) if (!names.includes(name as TokenName)) names.push(name as TokenName);
 
-	const fonts = names.flatMap((name) => {
-		const font = tokenFor(name)?.kind === 'font' ? fontFor(values[name]!) : undefined;
-		return font ? [font] : [];
-	});
-	const fontsUrl = googleFontsUrl(fonts);
-
 	return [
 		'/*',
 		' * Design tokens. During `astro dev`, the style controller at /__style/ changes these live',
-		' * on every open page, and its Save button rewrites this file.',
+		' * on every open page, and its Save button rewrites this file. Web fonts set here are',
+		' * self-hosted through Astro\'s Fonts API: see astro.config.ts and src/components/WebFonts.astro.',
 		' */',
-		...(fontsUrl ? [`@import url("${fontsUrl}");`] : []),
 		'',
 		':root {',
 		...names.map((name) => `\t${name}: ${values[name]};`),

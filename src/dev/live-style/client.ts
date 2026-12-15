@@ -2,18 +2,18 @@
  * Injected into every page in dev by ./integration.ts: applies whatever the style controller
  * sends. The controller page itself is marked with `data-live-style-controller` and skipped.
  */
-import { cleanValues, fontFor, googleFontsUrl, TOKENS } from './tokens';
+import { cleanValues, fontFor, previewFontUrl, TOKENS } from './tokens';
 
 const style = document.documentElement.style;
 const loadedFonts = new Set<string>();
 
 function loadFont(value: string) {
 	const font = fontFor(value);
-	if (!font?.google || loadedFonts.has(font.google)) return;
-	loadedFonts.add(font.google);
+	if (!font?.family || loadedFonts.has(font.family)) return;
+	loadedFonts.add(font.family);
 	const link = document.createElement('link');
 	link.rel = 'stylesheet';
-	link.href = googleFontsUrl([font])!;
+	link.href = previewFontUrl(font)!;
 	document.head.append(link);
 }
 

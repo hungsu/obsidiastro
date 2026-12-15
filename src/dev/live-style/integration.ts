@@ -29,17 +29,20 @@ async function currentTokens(server: ViteDevServer): Promise<TokensModule> {
  *   hello  page/controller → server   server replies with the live values so far
  *   set    controller → server        merged into the live values and sent to every page
  *   reset  controller → server        drops the live values; pages fall back to tokens.css
- *   save   controller → server        writes the live values into tokens.css
+ *   save   controller → server        writes the live values into tokens.css, which restarts
+ *                                     the server so astro.config.ts registers its web fonts
  *   page   server → everyone          a page connected, so the controller can show it
  */
 export function liveStyle(): AstroIntegration {
 	return {
 		name: 'live-style',
 		hooks: {
-			'astro:config:setup': ({ command, config, injectRoute, injectScript, updateConfig, logger }) => {
+			'astro:config:setup': ({ command, config, injectRoute, injectScript, updateConfig, addWatchFile, logger }) => {
 				if (command !== 'dev') return;
 
 				const tokensFile = new URL('./src/styles/tokens.css', config.root);
+				// astro.config.ts reads the saved web fonts from tokens.css, so a change needs a restart.
+				addWatchFile(tokensFile);
 				injectRoute({ pattern: '/__style', entrypoint: './src/dev/live-style/Controller.astro' });
 				// Every page listens for the controller. Only in dev: this hook returns early otherwise.
 				injectScript('page', `import '/src/dev/live-style/client.ts';`);

@@ -181,7 +181,7 @@ for (const font of FONTS) fontGroups.set(font.category, [...(fontGroups.get(font
 					field.value = token.kind === 'range' ? String(parseFloat(value)) : (fontFor(value)?.stack ?? value);
 				}
 				document.querySelector(`output[data-for="${name}"]`)!.textContent =
-					token.kind === 'font' ? (fontFor(value)?.google ? 'Google Fonts' : 'on device') : value;
+					token.kind === 'font' ? (fontFor(value)?.family ? 'web font' : 'on device') : value;
 			}
 
 			function showSaved() {
