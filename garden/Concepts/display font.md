@@ -12,9 +12,9 @@ Display faces tend to have higher stroke contrast, tighter spacing and more intr
 
 ## Using Display type in your body text is a mistake
 
-This line you are reading is in a Body or Text typeface, designed to be used in this way.
+This line you are reading is in a Body or Text typeface, designed to be used in paragraphs that run across multiple lines. It should feel clear and so easy to read that you barely notice it.
 
-<p style="font-family: 'Playfair Display', serif;">This paragraph, is using a display typeface instead. You may notice it feels odd to read, especially as you read each line. Rather than adjusting to it, reading words likes this feels increasingly uncomfortable.</p>
+<p style="font-family: 'DM Serif Display', 'Playfair Display', serif;">This paragraph, is using a display typeface instead. You may notice it feels odd to read, especially as you read each line. Rather than adjusting to it, reading words likes this feels increasingly uncomfortable. And it's not just because it's bold!</p>
 
 Using display type in body text causes a variety of issues:
 - The letter spacing or tracking, which is ideal at large sizes, is too tight for body text.
