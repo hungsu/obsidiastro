@@ -14,6 +14,7 @@ const unresolved = new Map<string, Set<string>>();
 const webFonts = webFontsIn(parseTokensCss(readFileSync(new URL('./src/styles/tokens.css', import.meta.url), 'utf8')));
 
 export default defineConfig({
+	site: 'https://hung.su',
 	trailingSlash: 'always',
 	fonts: webFonts.map(({ font, cssVariable }) => ({
 		name: font.family,
