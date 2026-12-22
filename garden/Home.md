@@ -7,7 +7,7 @@
 
 G'day! I'm Hung-Su and these are my notes, in the form of a [[Concepts/digital garden\|digital garden]] 😀 They are of varying levels of quality, but they're all 100% written by me. Generative AI is never used to write anything on this blog. You might be curious about [[Why publish notes\|why I publish notes]]. I write everything in [[Digital/Obsidian|Obsidian]], and publish with Astro and [[Digital/Netlify|Netlify]]. I did a [Twitch stream](https://www.youtube.com/watch?v=jASsctBxZk4) about [[Concepts/PKM\|Personal Knowledge Management]] once! 
 
-My oldest hobby is playing [[videogame\|videogames]], usually on [[Gear/my computer\|my computer]]. My current fixations are *Chained Beasts* and *Mortuus*, but I'm looking forward to *No Rest for the Wicked*. My childhood playing videogames is directly responsible for my present day career in [[UI engineering\|UI engineering]].
+My oldest hobby is playing [[videogame\|videogames]], usually on [[Gear/my computer\|my computer]]. My current fixations are *Chained Beasts* and *Mortuus*, but I'm looking forward to *No Rest for the Wicked*. My childhood playing videogames is directly responsible for my present day career in [[software engineering]].
 
 I enjoy UI and UX design, especially [[Unsorted/typography\|typography]]. I designed and maintain an Obsidian theme called [Typomagical](https://github.com/hungsu/typomagical-obsidian).
 

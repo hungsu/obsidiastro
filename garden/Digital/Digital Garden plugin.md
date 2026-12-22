@@ -12,7 +12,7 @@ An Obsidian plugin that creates a website (or [[Concepts/digital garden\|digital
 - No additional files needed in your vault
 - Very few changes needed in your Obsidian files
 - Supports many plugins, such as Dataview and Excalidraw!
-- Free! (but you should really consider [donating](https://ko-fi.com/oleeskild) )
+- Free! And if you really like it you can [donate](https://ko-fi.com/oleeskild)
 
 It has some disadvantages:
 

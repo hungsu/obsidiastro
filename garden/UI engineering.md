@@ -4,7 +4,7 @@
 
 # UI engineering
 
-A branch of [[Unsorted/Software engineering\|software engineering]], specialising in designing and writing code that runs on the end-user's phone or device. This may include but is not limited to:
+A branch of [[software engineering]], specialising in designing and writing code that runs on the end-user's phone or device. This may include but is not limited to:
 - UI - buttons, tables, and many other things that a user can interact with. The most common area of UI engineering, and often involves a [[Unsorted/UI design\|UI designer]]
 - *animation* - moving 
 - *localisation* - displaying different content based on things we know about the user such as their timezone or  language of choice
