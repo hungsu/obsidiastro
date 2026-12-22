@@ -16,15 +16,60 @@ html {
 	-webkit-text-size-adjust: 100%;
 }
 
+/*
+ * No padding so that `.full-bleed` content (below) can reach the screen edges.
+ */
 body {
 	margin: 0;
-	padding: var(--page-padding);
+	padding: var(--page-padding) 0;
 }
 
+/* --measure is the content width, --page-padding left-right padding by default */
 header,
-main {
-	max-width: var(--measure);
+aside {
+	width: min(var(--measure), 100% - 2 * var(--page-padding));
 	margin-inline: auto;
+}
+
+article {
+	display: grid;
+	grid-template-columns:
+		[full-start] minmax(var(--page-padding), 1fr)
+		[content-start] min(var(--measure), 100% - 2 * var(--page-padding))
+		[content-end] minmax(var(--page-padding), 1fr)
+		[full-end];
+}
+
+article > * {
+	grid-column: content;
+}
+
+/*
+ * Break out of the reading column. In a note, write HTML with blank lines around any Markdown inside:
+ *
+ *     <div class="full-bleed">
+ *
+ *     ![alt text](/img/user/Embeds/example.jpg)
+ *
+ *     </div>
+ */
+article > .full-bleed {
+	grid-column: full;
+	margin-bottom: var(--paragraph-spacing);
+}
+
+.full-bleed {
+	/* Anything wider than the screen scrolls here, not the page. */
+	overflow-x: auto;
+}
+
+.full-bleed img {
+	display: block;
+	width: 100%;
+}
+
+.full-bleed table {
+	width: 100%;
 }
 
 /*
