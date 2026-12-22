@@ -1,15 +1,21 @@
 ---
 permalink: /blog/rebuild-in-astro/
 publishedAt: 2026-12-14T18:00:00.000-07:00
-updated: 2026-12-21T22:47:00.000-07:00
+updated: 2026-12-21T23:51:00.000-07:00
 ---
 
 # I rebuilt this in Astro
 
 I rebuilt my little website!
 
+I can barely remember how many times I've rebuilt this. Some of the previous tools I used are:
 
-What I had before was something called [[Digital Garden plugin|Ole Eskild's Digital Garden]]. Now it's made with [Astro](https://astro.build/), so I have total control of the code. No yucky code I don't want, just the stuff I want, plus freedom to add almost anything. For example, here's a full bleed linear panorama of a fire department in Seattle. Not taken by me, but I'd sure like to try some day! Here are the [original photographers](https://panoramastreetline.de/).
+1. Foam Research
+2. Jekyll
+3. Quartz by Jacky
+4. Ole Eskild's Digital Garden
+
+Now it's made with [Astro](https://astro.build/), so I have total control of the code. No yucky code I don't want, just the stuff I want, plus freedom to add almost anything. For example, here's a full bleed linear panorama of a fire department in Seattle. Not taken by me, but I'd sure like to try some day! Here are the [original photographers](https://panoramastreetline.de/).
 
 <div class="full-bleed">
 

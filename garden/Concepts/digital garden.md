@@ -1,24 +1,24 @@
 ---
-{"permalink":"/concepts/digital-garden/","title":"Digital garden","tags":["🌱"],"updated":"2025-08-19T14:56:22.250-07:00"}
+{"permalink":"/concepts/digital-garden/","title":"Digital garden","tags":["🌱"],"updated":"2026-12-21T23:48:00.000-07:00",publishedAt:"2025-08-19T14:56:22.250-07:00"}
 ---
-
-
 # Digital garden
 
-A digital garden is a website, with content on multiple pages which link to each other.
+A garden is a space you own and might add 1 or 10 or 100 plants and rocks and other things to. If you like your garden, you might share it with guests. When they're not there you'll tend to it, and some parts might not be tended to so well. But you try, and the garden has your character.
+
+This website is a digital garden. It has only content that I put here. I tend to it when I can. I write here with my own hands, so I should think it has my character.
 
 ## Differentiators from blogs
 
-A digital garden is very similar to a [[My favourite blogs\|blog]].
+A digital garden is very similar to a blog.
 
 - Both are available on the public internet for anyone to see
 - Both are written by a single person (most of the time)
 
 But digital gardens have a few differences:
 
-- **Always growing**. All notes are permanently a work in progress. Blogs prefer the philosophy of keeping a post exactly the same after it is published, and if it is changed, a very prominent addendum should be added. Digital gardens don't bother with this limitation, and relish making changes at the whim of the author. A signature of digital gardens of the 90s was [Under Construction GIFs](http://textfiles.com/underconstruction/).
-- **Link first organisation**. Blogs have a chronological timeline view, with recent posts at the top. A digital garden generally have no such timeline, favouring Links from one post to another as a way to get around. Some even have [[Concepts/backlink\|backlink]]s.
-- **No ads or upsells**. Blogs frequently have ads, or are written so the author can sell you another product. Digital gardens almost never have ads or sponsorships, and never bother with SEO. 
+- **Always growing**. All pages are permanently a work in progress. Maybe a page will be abandoned forever. Maybe an author will make 20 changes in a day. Maybe an author will leave an [Under Construction GIF](http://textfiles.com/underconstruction/) to remind them to come back later. Maybe.
+- **No "publishing"**. Blogs make a big deal when a new page is added or updated. Subscribers get notified, feeds get updated. But digital gardens don't. 
+- **No ads or upsells**. Blogs frequently have ads, or are written so the author can sell you another product. Digital gardens almost never have ads or sponsorships. They exist for you to wander around in.
 
 ## Why the funny name?
 
@@ -35,6 +35,6 @@ The earliest occurrence of the term "garden" for online notes may be this 1998 e
 
 ## More reading
 
-[[My favourite blogs\|My favourite blogs and digital gardens]]
+I have a huge pile of [[My favourite blogs\|favourite blogs and digital gardens]]
 
-My digital garden is made using [[Digital/Obsidian\|Obsidian]] and Ole Eskild's [[Digital/Digital Garden plugin\|Digital Garden plugin]]. I previously used something called Foam Research, then Jekyll, then [[Digital/Quartz by Jacky\|Quartz by Jacky]]. 
+This digital garden is made with [[A rebuild in Astro|Astro]].
