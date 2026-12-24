@@ -15,6 +15,10 @@ My personal notes are heavily inspired by the personal notes, blogs, and [[Conce
 
  [The Garden](https://maggieappleton.com/garden) by [[People/Maggie Appleton\|Maggie Appleton]] is **beautiful** and *insightful*. Maggie herself is a UI designer and illustrator whose work you have likely seen before, and thus her site features gorgeous [[Unsorted/typography\|typography]] and charming illustrations throughout.
 
+![The Digital Antiquarian blog, on the Ultima 7 page](https://res.cloudinary.com/didjqvf50/image/upload/v1798072507/Digital_Antiquarian_d3juap.png)
+
+If you're a millennial PC gamer who remembers what MS-DOS is, [The Digital Antiquarian](https://www.filfre.net/) is required reading for you. I like the articles on [Ultima 7](https://www.filfre.net/2019/02/ultima-vii/), [Diablo 2](https://www.filfre.net/2026/11/diablo-ii/), and [Baldur's Gate 2](https://www.filfre.net/2026/12/baldurs-gate-ii/). There is almost certainly something for you if you're in this demographic.
+
  [Project Nayuki](https://www.nayuki.io/) by [[People/Nayuki\|Nayuki]] is a blog that started in 2007 and is still updated with wonderfully insightful essays, mostly about computer science. The article I re-read most often is about [Tags not hierarchies](https://www.nayuki.io/page/designing-better-file-organization-around-tags-not-hierarchies), but you might want to start with why they [don't like dividends](https://www.nayuki.io/page/i-dislike-dividends).
  
  [Dynomight](https://dynomight.net/) writes articles that are far better than most online magazines. The claims are interesting, the writing is long but not jargony, full of pictures and with almost excessive amounts of citations, which is a trauma response from some early commenters accusing them of not citing enough. No ads or sponsorships to be seen anywhere. The article I re-read the most is [So you're thinking about writing on the internet](https://dynomight.net/internet-writing/).
